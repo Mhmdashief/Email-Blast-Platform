@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* Anda bisa menambahkan custom base styling atau utility tambahan di sini jika diperlukan */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: #f3f4f6; /* bg-gray-100 equivalent */
+  color: #1f2937; /* text-gray-800 equivalent */
+}

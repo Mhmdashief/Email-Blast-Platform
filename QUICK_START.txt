@@ -1,0 +1,165 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    EMAIL BLAST PLATFORM - QUICK START                       ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+📌 IMPORTANT FIRST STEPS:
+
+1. ✅ DATABASE SETUP
+   - Go to https://supabase.com and login
+   - Open your project
+   - Go to SQL Editor
+   - Copy all content from: backend/database-schema.sql
+   - Paste and click RUN
+   
+2. ✅ BACKEND CONFIGURATION
+   
+   File: backend/.env
+   ─────────────────────────────────────────────
+   SUPABASE_URL=https://[your-id].supabase.co
+   SUPABASE_SERVICE_ROLE=sb_secret_xxxxxxxxxx
+   
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=587
+   SMTP_USER=your-email@gmail.com
+   SMTP_PASSWORD=16-char-app-password
+   
+   SENDER_NAME=Email Blast Platform
+   PORT=5000
+   FRONTEND_URL=http://localhost:5173
+   ─────────────────────────────────────────────
+   
+   Get App Password:
+   1. Go to myaccount.google.com
+   2. Security → 2-Step Verification → App passwords
+   3. Select Mail & Windows → Generate
+   4. Copy 16-char password
+
+3. ✅ FRONTEND CONFIGURATION
+   
+   File: frontend/.env
+   ─────────────────────────────────────────────
+   VITE_SUPABASE_URL=https://[your-id].supabase.co
+   VITE_SUPABASE_ANON_KEY=sb_publishable_xxxxxxxxxx
+   ─────────────────────────────────────────────
+   
+   ⚠️  IMPORTANT: URL must NOT include /rest/v1/
+   ⚠️  Use ANON_KEY not SERVICE_ROLE
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 RUNNING THE APPLICATION
+
+Terminal 1 - START BACKEND:
+─────────────────────────────────────────────
+cd backend
+npm install
+npm run dev
+
+Expected: ✅ Server running on http://localhost:5000
+─────────────────────────────────────────────
+
+Terminal 2 - START FRONTEND:
+─────────────────────────────────────────────
+cd frontend
+npm install
+npm run dev
+
+Expected: ✅ Local:   http://localhost:5173/
+─────────────────────────────────────────────
+
+🌐 OPEN IN BROWSER:
+http://localhost:5173
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📋 WORKFLOW:
+
+1. 📇 Contacts Tab
+   - Click "Add Contact"
+   - Fill: Email, Name, Company, Phone
+   - Click "Add Contact"
+   - Repeat for multiple contacts
+
+2. 📧 Templates Tab
+   - Fill in template name
+   - Write subject (can use {{variables}})
+   - Write email body
+   - Add variables (email, contact_name, company_name, etc)
+   - Use buttons to insert variables into body
+   - Click "Create Template"
+
+3. 🚀 Send Blast Tab
+   - Select template from dropdown
+   - Choose recipients (Select All or pick individual)
+   - Optional: Override subject
+   - Click "Send Email Blast"
+   - Wait for confirmation
+   - View history below
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📚 DOCUMENTATION:
+
+Full Setup Guide:
+→ SETUP_GUIDE.md
+
+Project Architecture:
+→ PROJECT_STRUCTURE.md
+
+Overview & Features:
+→ README.md
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🔧 TROUBLESHOOTING:
+
+❌ Backend won't connect to Supabase?
+   → Check SUPABASE_URL (remove /rest/v1/)
+   → Check SUPABASE_SERVICE_ROLE
+   → Service role should start with "sb_secret_"
+
+❌ Frontend can't fetch from backend?
+   → Is backend running on port 5000?
+   → Check browser console (F12)
+   → Check FRONTEND_URL in backend/.env
+
+❌ Emails not sending?
+   → Check SMTP_USER and SMTP_PASSWORD
+   → Gmail requires App Password, not normal password
+   → Check port 587 not blocked by firewall
+   → Check database email_logs for error details
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✨ KEY FEATURES:
+
+✅ Contact Management - Add/view/delete recipients
+✅ Email Templates - Reusable with dynamic variables
+✅ Bulk Sending - Send to multiple recipients at once
+✅ Tracking - Monitor sent/failed emails
+✅ Logging - Detailed email logs with errors
+✅ Responsive UI - Works on desktop & mobile
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 EXAMPLE TEMPLATE:
+
+Subject:
+Application for {{position}} at {{company_name}}
+
+Body:
+Dear {{contact_name}},
+
+I am interested in the {{position}} position at {{company_name}}.
+
+Please find my CV and portfolio attached.
+
+Best regards,
+John Doe
+{{email}}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Questions? Check SETUP_GUIDE.md for complete documentation!
+
+Good luck with your job applications! 🚀
